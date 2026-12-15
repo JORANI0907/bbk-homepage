@@ -195,7 +195,7 @@ function ReviewCard({
   delay?: number;
 }) {
   const storyClass = featured
-    ? "text-sm md:text-base lg:text-lg font-semibold text-ink-900 leading-[1.5] break-keep"
+    ? "text-[12px] md:text-base lg:text-lg font-semibold text-ink-900 leading-[1.5] break-keep"
     : "text-[12px] md:text-[14px] lg:text-[15px] text-ink-900 leading-[1.5] md:leading-[1.55] break-keep font-medium line-clamp-4 md:line-clamp-none";
 
   return (
@@ -204,7 +204,7 @@ function ReviewCard({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-60px" }}
       transition={{ duration: 0.5, delay }}
-      className={`flex-1 bg-white rounded-2xl md:rounded-3xl border border-ink-100 overflow-hidden flex items-stretch min-h-[140px] md:min-h-[170px] ${
+      className={`shrink-0 md:flex-1 bg-white rounded-2xl md:rounded-3xl border border-ink-100 overflow-hidden flex items-stretch min-h-[140px] md:min-h-[170px] ${
         featured ? "shadow-[0_20px_50px_-25px_rgba(10,15,26,0.15)]" : ""
       }`}
     >

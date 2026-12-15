@@ -222,9 +222,11 @@ function CategorySection({
       id={category.key}
       className="scroll-mt-40 flex flex-col gap-6 md:gap-8"
     >
-      {/* 헤더 · 사진 위 오버레이 */}
+      {/* 헤더 · 사진 위 오버레이
+          모바일: 21:9 는 세로가 너무 짧아 로고·제목이 위로 잘렸다 → 글 높이만큼 배너가 늘어나게 하고(최소 220px) 사진은 뒤에 깐다.
+          md 이상: 기존대로 21:9 사진 위에 글을 얹는다. */}
       <div className="relative overflow-hidden rounded-3xl border border-ink-100">
-        <div className="aspect-[21/9] relative">
+        <div className="absolute inset-0 md:relative md:inset-auto md:aspect-[21/9]">
           <EditableImage
             contentKey={`${prefix}.bg`}
             placeholder={
@@ -241,7 +243,7 @@ function CategorySection({
           />
         </div>
         <div className="absolute inset-0 bg-gradient-to-t from-ink-900/90 via-ink-900/45 to-ink-900/10 pointer-events-none" />
-        <div className="absolute inset-0 p-5 md:p-8 flex flex-col justify-end gap-2 md:gap-3 text-white pointer-events-none [&_*]:pointer-events-auto [&_[aria-hidden=true]]:!pointer-events-none">
+        <div className="relative md:absolute md:inset-0 min-h-[220px] md:min-h-0 p-5 md:p-8 flex flex-col justify-end gap-2 md:gap-3 text-white pointer-events-none [&_*]:pointer-events-auto [&_[aria-hidden=true]]:!pointer-events-none">
           <div className="flex items-center gap-2.5">
             <span className="w-16 h-16 rounded-2xl bg-white/95 flex items-center justify-center shadow-lg">
               <CategoryLogo category={category.key} size={48} />
