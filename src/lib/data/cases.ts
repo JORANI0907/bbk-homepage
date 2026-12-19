@@ -259,3 +259,36 @@ export async function getCaseByDriveFolderId(
   }
   return (data as Case) ?? null;
 }
+
+/**
+ * 사이트맵용 · slug 가 있는 공개 사례의 slug 와 수정일만.
+ * 1,000줄 제한 때문에 1,000줄씩 나눠 읽는다. 오류가 나면 그때까지 모은 줄만 돌려준다.
+ */
+const SITEMAP_PAGE_SIZE = 1000;
+const SITEMAP_MAX_PAGES = 20;
+
+export async function listPublishedCaseSlugs(): Promise<
+  { slug: string; updated_at: string }[]
+> {
+  const supabase = createServiceClient();
+  const rows: { slug: string; updated_at: string }[] = [];
+  for (let page = 0; page < SITEMAP_MAX_PAGES; page++) {
+    const from = page * SITEMAP_PAGE_SIZE;
+    const { data, error } = await supabase
+      .from("cases")
+      .select("slug, updated_at")
+      .eq("is_published", true)
+      .not("slug", "is", null)
+      .order("created_at", { ascending: false })
+      .order("id") // 같은 시각에 만든 줄이 페이지 경계에 걸려도 빠지거나 겹치지 않게
+      .range(from, from + SITEMAP_PAGE_SIZE - 1);
+    if (error) {
+      console.error("[listPublishedCaseSlugs]", error.message);
+      return rows;
+    }
+    const got = (data ?? []) as { slug: string; updated_at: string }[];
+    rows.push(...got);
+    if (got.length < SITEMAP_PAGE_SIZE) break;
+  }
+  return rows;
+}
