@@ -5,6 +5,7 @@ import CursorGlow from "@/components/ui/CursorGlow";
 import { AdminProvider } from "@/components/admin/AdminProvider";
 import { HomepageContentProvider } from "@/components/admin/HomepageContentProvider";
 import FloatingActions from "@/components/home-v4/FloatingActions";
+import Analytics from "@/components/analytics/Analytics";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -160,6 +161,7 @@ export default function RootLayout({
             <CursorGlow />
             {children}
             <FloatingActions />
+            <Analytics />
           </HomepageContentProvider>
         </AdminProvider>
       </body>

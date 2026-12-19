@@ -58,7 +58,17 @@ export default function FooterV4() {
             {SITE.brand.name} 주식회사 · 대표 {SITE.company.ceo} · 사업자
             등록번호 {SITE.company.reg}
           </p>
-          <p>© 2026 {SITE.brand.shortName}. All rights reserved.</p>
+          <div className="flex items-center gap-3">
+            <a
+              href="https://app.bbkorea.co.kr/privacy"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-brand-600 transition-colors"
+            >
+              개인정보처리방침
+            </a>
+            <p>© 2026 {SITE.brand.shortName}. All rights reserved.</p>
+          </div>
         </div>
       </div>
     </footer>

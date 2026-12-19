@@ -13,6 +13,7 @@ import {
   MapPin,
 } from "lucide-react";
 import { RegionPicker } from "./RegionPicker";
+import { trackEvent } from "@/lib/analytics";
 
 // ===== 단계 정의 =====
 
@@ -242,6 +243,7 @@ export function ChatInquiry({
 
   async function submitAll(final: Record<string, string>) {
     setSubmitting(true);
+    trackEvent("form_submit_attempt", { form_name: "quick_inquiry" });
     try {
       const body = {
         service: final.service,
@@ -270,6 +272,7 @@ export function ChatInquiry({
           },
         ]);
       } else {
+        trackEvent("generate_lead", { form_name: "quick_inquiry" });
         setDone(true);
       }
     } catch (err) {

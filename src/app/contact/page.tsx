@@ -7,6 +7,7 @@ import FooterV4 from "@/components/layout/FooterV4";
 import MobileStickyCta from "@/components/home-v4/MobileStickyCta";
 import { Bridge } from "@/components/home-v4/Bridge";
 import { SITE } from "@/lib/site";
+import { trackEvent } from "@/lib/analytics";
 
 const SERVICE_OPTIONS = [
   "정기 대청소 (딥케어 구독)",
@@ -47,6 +48,7 @@ export default function ContactPage() {
       return;
     }
     setSending(true);
+    trackEvent("form_submit_attempt", { form_name: "contact" });
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
@@ -58,6 +60,7 @@ export default function ContactPage() {
         setError(data.error || "접수 중 오류가 발생했어요.");
         return;
       }
+      trackEvent("generate_lead", { form_name: "contact" });
       setDone(true);
     } catch (err) {
       console.error(err);
